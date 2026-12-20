@@ -1,10 +1,9 @@
 name: Lumen
 options:
-  bundleIdPrefix: de.kha0s
+  bundleIdPrefix: de.meinname
   deploymentTarget:
     iOS: "17.0"
     tvOS: "17.0"
-    watchOS: "10.0"
     visionOS: "1.0"
 settings:
   base:
@@ -21,7 +20,7 @@ targets:
       - path: Lumen
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: de.kha0s.lumen.ios
+        PRODUCT_BUNDLE_IDENTIFIER: de.meinname.lumen.ios
         PRODUCT_NAME: Lumen
         INFOPLIST_FILE: Config/Info.plist
         GENERATE_INFOPLIST_FILE: NO
@@ -35,27 +34,13 @@ targets:
       - path: Lumen
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: de.kha0s.lumen.tv
+        PRODUCT_BUNDLE_IDENTIFIER: de.meinname.lumen.tv
         PRODUCT_NAME: Lumen
         INFOPLIST_FILE: Config/Info.plist
         GENERATE_INFOPLIST_FILE: NO
         TARGETED_DEVICE_FAMILY: "3"
 
-  # 3. Apple Watch
-  LumenWatch:
-    type: application
-    platform: watchOS
-    sources:
-      - path: Lumen
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: de.kha0s.lumen.watch
-        PRODUCT_NAME: Lumen
-        INFOPLIST_FILE: Config/Info.plist
-        GENERATE_INFOPLIST_FILE: NO
-        TARGETED_DEVICE_FAMILY: "4"
-
-  # 4. Apple Vision Pro
+  # 3. Apple Vision Pro
   LumenVision:
     type: application
     platform: visionOS
@@ -63,14 +48,8 @@ targets:
       - path: Lumen
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: de.kha0s.lumen.vision
+        PRODUCT_BUNDLE_IDENTIFIER: de.meinname.lumen.vision
         PRODUCT_NAME: Lumen
         INFOPLIST_FILE: Config/Info.plist
         GENERATE_INFOPLIST_FILE: NO
         TARGETED_DEVICE_FAMILY: "7"
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: de.kha0s.lumen
-        INFOPLIST_FILE: Config/Info.plist
-        GENERATE_INFOPLIST_FILE: NO
-        TARGETED_DEVICE_FAMILY: "3"
