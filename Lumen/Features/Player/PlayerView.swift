@@ -25,7 +25,9 @@ struct PlayerView: UIViewControllerRepresentable {
         let player = AVPlayer(playerItem: item)
         let controller = AVPlayerViewController()
         controller.player = player
+        #if os(tvOS) || os(visionOS)
         controller.appliesPreferredDisplayCriteriaAutomatically = true
+#endif
 
         context.coordinator.attach(player)
         if request.startAt > 5 {
