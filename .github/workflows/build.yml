@@ -1,0 +1,107 @@
+name Build Lumen (iOS, tvOS, watchOS, visionOS)
+
+on
+  workflow_dispatch
+
+jobs
+  build
+    runs-on macos-latest
+
+    steps
+      - name Code herunterladen
+        uses actionscheckout@v4
+
+      - name XcodeGen installieren und Projekt generieren
+        run 
+          brew install xcodegen
+          xcodegen generate
+
+      - name Schemes prüfen
+        run xcodebuild -project Lumen.xcodeproj -list
+
+      # --- 1. iOS (iPhone & iPad) ---
+      - name Lumen für iOS kompilieren
+        run 
+          xcodebuild 
+            -project Lumen.xcodeproj 
+            -scheme LumeniOS 
+            -configuration Release 
+            -sdk iphoneos 
+            -derivedDataPath build-ios 
+            CODE_SIGN_IDENTITY= 
+            CODE_SIGNING_REQUIRED=NO 
+            CODE_SIGNING_ALLOWED=NO
+
+      - name iOS .ipa verpacken
+        run 
+          mkdir -p pkg-iosPayload
+          cp -r build-iosBuildProductsRelease-iphoneosLumen.app pkg-iosPayload
+          cd pkg-ios && zip -r ..Lumen-iOS.ipa Payload
+
+      # --- 2. tvOS (Apple TV) ---
+      - name Lumen für tvOS kompilieren
+        run 
+          xcodebuild 
+            -project Lumen.xcodeproj 
+            -scheme LumenTV 
+            -configuration Release 
+            -sdk appletvos 
+            -derivedDataPath build-tvos 
+            CODE_SIGN_IDENTITY= 
+            CODE_SIGNING_REQUIRED=NO 
+            CODE_SIGNING_ALLOWED=NO
+
+      - name tvOS .ipa verpacken
+        run 
+          mkdir -p pkg-tvosPayload
+          cp -r build-tvosBuildProductsRelease-appletvosLumen.app pkg-tvosPayload
+          cd pkg-tvos && zip -r ..Lumen-tvOS.ipa Payload
+
+      # --- 3. watchOS (Apple Watch) ---
+      - name Lumen für watchOS kompilieren
+        run 
+          xcodebuild 
+            -project Lumen.xcodeproj 
+            -scheme LumenWatch 
+            -configuration Release 
+            -sdk watchos 
+            -derivedDataPath build-watchos 
+            CODE_SIGN_IDENTITY= 
+            CODE_SIGNING_REQUIRED=NO 
+            CODE_SIGNING_ALLOWED=NO
+
+      - name watchOS .ipa verpacken
+        run 
+          mkdir -p pkg-watchosPayload
+          cp -r build-watchosBuildProductsRelease-watchosLumen.app pkg-watchosPayload
+          cd pkg-watchos && zip -r ..Lumen-watchOS.ipa Payload
+
+      # --- 4. visionOS (Apple Vision Pro) ---
+      - name Lumen für visionOS kompilieren
+        run 
+          xcodebuild 
+            -project Lumen.xcodeproj 
+            -scheme LumenVision 
+            -configuration Release 
+            -sdk xros 
+            -derivedDataPath build-visionos 
+            CODE_SIGN_IDENTITY= 
+            CODE_SIGNING_REQUIRED=NO 
+            CODE_SIGNING_ALLOWED=NO
+
+      - name visionOS .ipa verpacken
+        run 
+          mkdir -p pkg-visionosPayload
+          cp -r build-visionosBuildProductsRelease-xrosLumen.app pkg-visionosPayload
+          cd pkg-visionos && zip -r ..Lumen-visionOS.ipa Payload
+
+      # --- Alle 4 IPAs hochladen ---
+      - name Alle IPAs als Download bereitstellen
+        uses actionsupload-artifact@v4
+        with
+          name Lumen-All-Apple-IPAs
+          path 
+            Lumen-iOS.ipa
+            Lumen-tvOS.ipa
+            Lumen-watchOS.ipa
+            Lumen-visionOS.ipa
