@@ -118,6 +118,10 @@ struct ChannelRow: View {
             .padding(.horizontal, 28)
             .padding(.vertical, 14)
         }
+        #if os(tvOS)
         .buttonStyle(.card)
+#else
+        .buttonStyle(.plain)
+#endif
     }
 }
