@@ -19,7 +19,6 @@ jobs:
       - name: Schemes prüfen
         run: xcodebuild -project Lumen.xcodeproj -list
 
-      # --- 1. iOS (iPhone & iPad) ---
       - name: Lumen für iOS kompilieren
         run: |
           xcodebuild \
@@ -38,7 +37,6 @@ jobs:
           cp -r build-ios/Build/Products/Release-iphoneos/Lumen.app pkg-ios/Payload/
           cd pkg-ios && zip -r ../Lumen-iOS.ipa Payload
 
-      # --- 2. tvOS (Apple TV) ---
       - name: Lumen für tvOS kompilieren
         run: |
           xcodebuild \
@@ -57,7 +55,6 @@ jobs:
           cp -r build-tvos/Build/Products/Release-appletvos/Lumen.app pkg-tvos/Payload/
           cd pkg-tvos && zip -r ../Lumen-tvOS.ipa Payload
 
-      # --- 3. watchOS (Apple Watch) ---
       - name: Lumen für watchOS kompilieren
         run: |
           xcodebuild \
@@ -76,7 +73,6 @@ jobs:
           cp -r build-watchos/Build/Products/Release-watchos/Lumen.app pkg-watchos/Payload/
           cd pkg-watchos && zip -r ../Lumen-watchOS.ipa Payload
 
-      # --- 4. visionOS (Apple Vision Pro) ---
       - name: Lumen für visionOS kompilieren
         run: |
           xcodebuild \
@@ -95,7 +91,6 @@ jobs:
           cp -r build-visionos/Build/Products/Release-xros/Lumen.app pkg-visionos/Payload/
           cd pkg-visionos && zip -r ../Lumen-visionOS.ipa Payload
 
-      # --- Alle 4 IPAs hochladen ---
       - name: Alle IPAs als Download bereitstellen
         uses: actions/upload-artifact@v4
         with:
