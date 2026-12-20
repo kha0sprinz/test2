@@ -27,8 +27,7 @@ struct PlayerView: UIViewControllerRepresentable {
         controller.player = player
         #if os(tvOS) || os(visionOS)
         controller.appliesPreferredDisplayCriteriaAutomatically = true
-#endif
-
+        #endif
         context.coordinator.attach(player)
         if request.startAt > 5 {
             player.seek(to: CMTime(seconds: request.startAt, preferredTimescale: 600))
