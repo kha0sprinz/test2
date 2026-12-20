@@ -1,4 +1,4 @@
-name: Build Lumen (iOS, tvOS, watchOS, visionOS)
+name: Build Lumen (iOS, tvOS, visionOS)
 
 on:
   workflow_dispatch:
@@ -55,24 +55,6 @@ jobs:
           cp -r build-tvos/Build/Products/Release-appletvos/Lumen.app pkg-tvos/Payload/
           cd pkg-tvos && zip -r ../Lumen-tvOS.ipa Payload
 
-      - name: Lumen für watchOS kompilieren
-        run: |
-          xcodebuild \
-            -project "Lumen.xcodeproj" \
-            -scheme "LumenWatch" \
-            -configuration Release \
-            -sdk watchos \
-            -derivedDataPath build-watchos \
-            CODE_SIGN_IDENTITY="" \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO
-
-      - name: watchOS .ipa verpacken
-        run: |
-          mkdir -p pkg-watchos/Payload
-          cp -r build-watchos/Build/Products/Release-watchos/Lumen.app pkg-watchos/Payload/
-          cd pkg-watchos && zip -r ../Lumen-watchOS.ipa Payload
-
       - name: Lumen für visionOS kompilieren
         run: |
           xcodebuild \
@@ -98,5 +80,4 @@ jobs:
           path: |
             Lumen-iOS.ipa
             Lumen-tvOS.ipa
-            Lumen-watchOS.ipa
             Lumen-visionOS.ipa
