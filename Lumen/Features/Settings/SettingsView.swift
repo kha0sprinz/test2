@@ -70,7 +70,9 @@ struct SettingsView: View {
                 }
             }
             .screenBackground()
-            .scrollContentBackground(.hidden)
+            #if !os(tvOS)
+        .scrollContentBackground(.hidden)
+#endif
             .confirmationDialog(
                 "Quelle entfernen?",
                 isPresented: Binding(get: { removal != nil }, set: { if !$0 { removal = nil } }),
@@ -114,7 +116,9 @@ struct AddAddonView: View {
             }
         }
         .screenBackground()
+      #if !os(tvOS)
         .scrollContentBackground(.hidden)
+#endif
     }
 
     private func add() async {
@@ -187,7 +191,9 @@ struct AddIPTVView: View {
             }
         }
         .screenBackground()
+        #if !os(tvOS)
         .scrollContentBackground(.hidden)
+#endif
     }
 
     private func save() {
